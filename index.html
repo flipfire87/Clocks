@@ -128,7 +128,7 @@
   .corner { position: absolute; top: clamp(16px, 1.2vw, 24px); right: clamp(16px, 1.2vw, 24px); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
   .flag { width: clamp(24px, 1.8vw, 46px); aspect-ratio: 3 / 2; opacity: 0.5; line-height: 0; }
   .flag svg { display: block; width: 100%; height: 100%; border-radius: 2px; }
-  .city .flag { display: inline-block; width: 0.72em; height: 0.48em; aspect-ratio: auto; margin-left: 0.3em; vertical-align: middle; position: relative; top: -0.06em; }
+  .city .flag { --flag-ref: clamp(1.3rem, 2.2vw, 2.8rem); display: inline-block; width: calc(var(--flag-ref) * 0.72); height: calc(var(--flag-ref) * 0.48); aspect-ratio: auto; margin-left: calc(var(--flag-ref) * 0.3); vertical-align: middle; position: relative; top: -0.06em; }
   .wx { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; opacity: 0.5; line-height: 1; font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(0.8rem, 1vw, 1.3rem); }
   .wx svg { display: block; width: 1.8em; height: 1.8em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .meta .off, .meta .diff { opacity: 0.85; }
@@ -453,7 +453,7 @@
       if (!use24) { hh = hh % 12 || 12; }
       c.hm.textContent = (use24 ? String(hh).padStart(2, "0") : hh) + ":" + String(p.mi).padStart(2, "0");
       c.sec.textContent = String(p.s).padStart(2, "0");
-      c.ampm.textContent = suffix;
+      c.ampm.textContent = (p.h % 12 || 12) + " " + suffix;
 
       var dd = p.dayNum - base.dayNum;
       var rel = dd === 0 ? "Today" : dd > 0 ? "Tomorrow" : "Yesterday";
