@@ -125,6 +125,9 @@
   .card { cursor: grab; user-select: none; -webkit-user-select: none; }
   .region, .date, .meta { line-height: 1.2; }
   .meta .diff { text-align: right; }
+  .card.home .meta .diff { padding-right: 1.9em; }
+  .homeicon { position: absolute; right: clamp(16px, 1.2vw, 24px); bottom: calc(clamp(16px, 1.2vw, 24px) - 0.2em); font-size: clamp(0.85rem, 1vw, 1.4rem); line-height: 0; opacity: 0.85; pointer-events: none; }
+  .homeicon svg { display: block; width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .corner { position: absolute; top: clamp(16px, 1.2vw, 24px); right: clamp(16px, 1.2vw, 24px); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
   .flag { width: clamp(24px, 1.8vw, 46px); aspect-ratio: 3 / 2; opacity: 0.5; line-height: 0; }
   .flag svg { display: block; width: 100%; height: 100%; border-radius: 2px; }
@@ -147,6 +150,7 @@
     .city { font-size: 3vw; }
     .region { font-size: 1.35vw; }
     .corner { top: 1.3vw; right: 1.3vw; }
+    .homeicon { font-size: 1.1vw; right: 1.3vw; bottom: calc(1.3vw - 0.2em); }
     .flag { width: 2vw; }
     .wx { font-size: 1.1vw; }
     svg.face { width: 11vh; height: 11vh; }
@@ -258,7 +262,7 @@
     }
     return SKY[0][1];
   }
-  var TILE_COLOURS = { "Asia/Dubai": [195, 176, 145] };
+  var TILE_COLOURS = { "Asia/Dubai": [224, 210, 192], "Australia/Sydney": [213, 138, 93] };
   function lum(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
   var stripGradient = "linear-gradient(90deg," + SKY.map(function (s) {
     return "rgb(" + s[1].join(",") + ") " + (s[0] / 24 * 100).toFixed(1) + "%";
@@ -364,6 +368,15 @@
     wxEl.className = "wx";
     corner.appendChild(wxEl);
     el.appendChild(corner);
+    if (z === "Australia/Sydney") {
+      el.classList.add("home");
+      var hi = document.createElement("div");
+      hi.className = "homeicon";
+      hi.setAttribute("role", "img");
+      hi.setAttribute("aria-label", "Home");
+      hi.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>';
+      el.appendChild(hi);
+    }
     el.querySelector(".strip").style.background = stripGradient;
     return {
       el: el,
@@ -466,7 +479,7 @@
 
       c.off.textContent = fmtOffset(p.offset);
       var d = p.offset - base.offset;
-      if (z === "local" || d === 0) c.diff.textContent = z === "local" ? "Local" : "Same as you";
+      if (z === "local" || d === 0) c.diff.textContent = z === "local" ? "Local" : (z === "Australia/Sydney" ? "" : "Same as you");
       else {
         var ad = Math.abs(d), hrs = Math.floor(ad / 60), mins = ad % 60;
         c.diff.textContent = hrs + (mins ? ":" + String(mins).padStart(2, "0") : "") + " h " + (d > 0 ? "ahead" : "behind");
