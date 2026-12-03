@@ -103,17 +103,14 @@
     .card .remove:hover { opacity: 1; }
   }
 
-  svg.face { width: clamp(80px, 9vh, 170px); height: clamp(80px, 9vh, 170px); align-self: center; display: block; }
-  .hand { stroke: currentColor; stroke-linecap: round; }
-  .face .rim { fill: none; stroke: currentColor; stroke-opacity: 0.3; stroke-width: 1.2; }
 
-  .digital { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--display); font-variant-numeric: tabular-nums; }
-  .hm { font-size: clamp(2.6rem, min(5vw, 9.5vh), 8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .digital { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px; margin-top: auto; font-family: var(--display); font-variant-numeric: tabular-nums; }
+  .hm { font-size: clamp(2.9rem, min(5.7vw, 10.9vh), 9rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
   .sec { font-size: clamp(1.3rem, 2vw, 2.8rem); opacity: 0.7; font-weight: 500; }
   .ampm { font-size: clamp(1.1rem, 1.6vw, 2.2rem); font-weight: 700; opacity: 1; }
-  .date { text-align: center; margin: 0; font-weight: 500; font-size: clamp(1.2rem, 1.7vw, 2.4rem); }
+  .date { text-align: center; margin: 0 0 auto; font-weight: 500; font-size: clamp(1.2rem, 1.7vw, 2.4rem); }
 
-  .strip { position: relative; height: 10px; border-radius: 6px; margin-top: auto; }
+  .strip { position: relative; height: 10px; border-radius: 6px; margin-top: 0; }
   .marker {
     position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px;
     background: currentColor; box-shadow: 0 0 0 2px rgba(127,127,127,0.35); transform: translateX(-2px);
@@ -153,8 +150,7 @@
     .homeicon { font-size: 1.1vw; right: 1.3vw; bottom: calc(1.3vw - 0.2em); }
     .flag { width: 2vw; }
     .wx { font-size: 1.1vw; }
-    svg.face { width: 11vh; height: 11vh; }
-    .hm { font-size: min(5.4vw, 10.5vh); }
+    .hm { font-size: min(6.2vw, 12vh); }
     .sec { font-size: 2.1vw; }
     .meta .ampm { font-size: 1.25vw; }
     .date { font-size: 1.9vw; }
@@ -163,6 +159,38 @@
     .utc-label, .utc-date { font-size: 1.3vw; }
     .logo { height: 2.3vw; top: 20px; }
   }
+  /* Tiles keep their three-row size, so the page keeps its proportions (the third row is left empty) */
+  @media (min-width: 1001px) {
+    .grid { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+    .city { font-size: clamp(1.1rem, min(3vw, 3.9vh), 3.6rem); }
+    .card .city.long { font-size: clamp(1rem, min(2.2vw, 3.5vh), 2.8rem); }
+    .city .flag { --flag-ref: clamp(1rem, min(2.2vw, 3.5vh), 2.8rem); }
+    .region { font-size: clamp(0.75rem, min(1.35vw, 1.75vh), 1.7rem); }
+    .hm { font-size: clamp(2rem, min(6.6vw, 8.9vh), 9rem); }
+    .sec { font-size: clamp(1rem, min(2.1vw, 3vh), 2.8rem); }
+    .date { font-size: clamp(0.9rem, min(1.9vw, 2.35vh), 2.4rem); }
+    .meta { font-size: clamp(0.7rem, min(1.1vw, 1.4vh), 1.4rem); }
+    .meta .ampm { font-size: clamp(0.75rem, min(1.25vw, 1.6vh), 1.6rem); }
+    .wx { font-size: clamp(0.65rem, min(1.1vw, 1.5vh), 1.3rem); }
+    .homeicon { font-size: clamp(0.7rem, min(1.1vw, 1.4vh), 1.4rem); }
+  }
+  @media (min-width: 1001px) and (min-height: 1040px) { .hm { font-size: clamp(2rem, min(6.6vw, 9.5vh), 9rem); } }
+
+  /* Office closure notice: full-width tile at the bottom of the grid */
+  .notice { grid-column: 1 / -1; order: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(16px, 2.4vw, 48px); align-items: center;
+    background: #1a1f45; color: #ffffff; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: clamp(16px, 1.2vw, 24px) clamp(18px, 1.8vw, 36px); cursor: default; }
+  .notice h2 { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0 0 0.45em; letter-spacing: -0.01em; font-size: clamp(1.3rem, min(2.4vw, 4vh), 3rem); }
+  .notice p { margin: 0; line-height: 1.45; color: #d6dbf5; font-size: clamp(0.9rem, min(1.25vw, 2.05vh), 1.6rem); }
+  .notice-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: clamp(6px, 1.1vh, 12px) clamp(14px, 1.6vw, 32px); }
+  .notice-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25em; padding-left: 0.8em; border-left: 3px solid rgba(255,255,255,0.18); font-size: clamp(0.85rem, min(1.2vw, 1.95vh), 1.5rem); line-height: 1.2; }
+  .notice-list li:has(.closure) { border-left-color: #85B7EB; }
+  .notice-list li:has(.holiday) { border-left-color: #FAC775; }
+  .nd { font-weight: 600; }
+  .nt { font-size: 0.85em; font-weight: 500; }
+  .nt.closure { color: #B5D4F4; }
+  .nt.holiday { color: #FAC775; }
+  @media (max-width: 1000px) { .notice { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .notice-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
   .card.dragging { z-index: 20; pointer-events: none; cursor: grabbing; transition: none; box-shadow: 0 18px 50px rgba(0,0,0,0.7); }
   .card.drop-target { outline: 3px solid #fff; outline-offset: -3px; }
   body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
@@ -181,7 +209,24 @@
     <span class="utc-time" id="utcTime"></span>
     <span class="utc-date" id="utcDate"></span>
   </div>
-  <main class="grid" id="grid"></main>
+  <main class="grid" id="grid">
+    <section class="notice" aria-labelledby="noticeTitle">
+      <div class="notice-text">
+        <h2 id="noticeTitle">Office Closure Dates</h2>
+        <p>This year our Australian offices will be closed from Wednesday 23 December 2026 and will reopen on Monday 4 January 2027, giving a 12 day break. By taking annual leave on Monday 21 December and Tuesday 22 December you can increase your break to 16 days.</p>
+      </div>
+      <ul class="notice-list">
+        <li><span class="nd">Wednesday, 23 December</span><span class="sr-only"> – </span><span class="nt closure">B* Closure Leave</span></li>
+        <li><span class="nd">Thursday, 24 December</span><span class="sr-only"> – </span><span class="nt closure">B* Closure Leave</span></li>
+        <li><span class="nd">Friday, 25 December</span><span class="sr-only"> – </span><span class="nt holiday">Public Holiday</span></li>
+        <li><span class="nd">Monday, 28 December</span><span class="sr-only"> – </span><span class="nt holiday">Public Holiday</span></li>
+        <li><span class="nd">Tuesday, 29 December</span><span class="sr-only"> – </span><span class="nt closure">B* Closure Leave</span></li>
+        <li><span class="nd">Wednesday, 30 December</span><span class="sr-only"> – </span><span class="nt closure">B* Closure Leave</span></li>
+        <li><span class="nd">Thursday, 31 December</span><span class="sr-only"> – </span><span class="nt closure">B* Closure Leave</span></li>
+        <li><span class="nd">Friday, 1 January</span><span class="sr-only"> – </span><span class="nt holiday">Public Holiday</span></li>
+      </ul>
+    </section>
+  </main>
 </div>
 
 <script>
@@ -268,21 +313,6 @@
     return "rgb(" + s[1].join(",") + ") " + (s[0] / 24 * 100).toFixed(1) + "%";
   }).join(",") + ")";
 
-  function buildFace() {
-    var s = '<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="47"/>';
-    for (var i = 0; i < 12; i += 3) {
-      var major = true;
-      s += '<line x1="50" y1="' + (major ? 7 : 9) + '" x2="50" y2="' + (major ? 14 : 12) +
-           '" stroke="currentColor" stroke-width="' + (major ? 2.2 : 1.2) + '" stroke-linecap="round" opacity="' + (major ? 0.9 : 0.55) +
-           '" transform="rotate(' + i * 30 + ' 50 50)"/>';
-    }
-    s += '<line class="hand h" x1="50" y1="50" x2="50" y2="27" stroke-width="3.6"/>' +
-         '<line class="hand m" x1="50" y1="50" x2="50" y2="16" stroke-width="2.4"/>' +
-         '<line class="hand sc" x1="50" y1="56" x2="50" y2="12" stroke-width="1" opacity="0.8"/>' +
-         '<circle cx="50" cy="50" r="2.6" fill="currentColor"/></svg>';
-    return s;
-  }
-
   var FLAG_OF = { "Australia/Sydney": "AU", "Australia/Perth": "AU", "Pacific/Auckland": "NZ", "Asia/Hong_Kong": "HK", "Asia/Dubai": "AE", "America/New_York": "US", "Europe/London": "GB", "Asia/Tokyo": "JP" };
 
   function starPts(cx, cy, r, n) {
@@ -312,6 +342,15 @@
     } else if (code === "AE") {
       body = '<rect width="60" height="40" fill="#ffffff"/><rect width="60" height="13.4" fill="#00732F"/>' +
         '<rect y="26.6" width="60" height="13.4" fill="#000000"/><rect width="15" height="40" fill="#FF0000"/>';
+    } else if (code === "DE") {
+      body = '<rect width="60" height="40" fill="#000000"/><rect y="13.4" width="60" height="13.3" fill="#DD0000"/><rect y="26.7" width="60" height="13.3" fill="#FFCE00"/>';
+    } else if (code === "IN") {
+      body = '<rect width="60" height="40" fill="#FF9933"/><rect y="13.4" width="60" height="13.3" fill="#ffffff"/><rect y="26.7" width="60" height="13.3" fill="#138808"/>' +
+        '<circle cx="30" cy="20" r="4.6" fill="none" stroke="#000080" stroke-width="0.9"/>';
+      for (i = 0; i < 12; i++) body += '<line x1="30" y1="20" x2="30" y2="15.4" stroke="#000080" stroke-width="0.5" transform="rotate(' + i * 30 + ' 30 20)"/>';
+    } else if (code === "BR") {
+      body = '<rect width="60" height="40" fill="#009C3B"/><polygon points="30,4 56,20 30,36 4,20" fill="#FFDF00"/><circle cx="30" cy="20" r="9" fill="#002776"/>' +
+        '<path d="M21.5 18 Q30 15.5 38.5 21" fill="none" stroke="#ffffff" stroke-width="1.4"/>';
     } else if (code === "HK") {
       body = '<rect width="60" height="40" fill="#DE2910"/>';
       for (i = 0; i < 5; i++) body += '<ellipse cx="30" cy="14" rx="3.4" ry="6.2" fill="#ffffff" transform="rotate(' + i * 72 + ' 30 20)"/>';
@@ -347,7 +386,6 @@
     el.setAttribute("aria-label", n.city + " clock");
     el.innerHTML =
       '<div class="top"><div><h2 class="city"></h2><p class="region"></p></div></div>' +
-      buildFace() +
       '<div class="digital"><span class="hm"></span><span class="sec"></span></div>' +
       '<p class="date"></p>' +
       '<div class="strip" title="Position in this city’s day"><span class="marker"></span></div>' +
@@ -380,7 +418,6 @@
     el.querySelector(".strip").style.background = stripGradient;
     return {
       el: el,
-      h: el.querySelector(".h"), m: el.querySelector(".m"), sc: el.querySelector(".sc"),
       hm: el.querySelector(".hm"), sec: el.querySelector(".sec"), ampm: el.querySelector(".ampm"),
       date: el.querySelector(".date"), marker: el.querySelector(".marker"),
       off: el.querySelector(".off"), diff: el.querySelector(".diff"), wx: wxEl
@@ -458,15 +495,12 @@
       var p = parts(realTz(z), now);
       var frac = p.h + p.mi / 60 + p.s / 3600;
 
-      c.h.setAttribute("transform", "rotate(" + ((p.h % 12) * 30 + p.mi * 0.5) + " 50 50)");
-      c.m.setAttribute("transform", "rotate(" + (p.mi * 6 + p.s * 0.1) + " 50 50)");
-      c.sc.setAttribute("transform", "rotate(" + p.s * 6 + " 50 50)");
 
       var hh = p.h, suffix = hh >= 12 ? "PM" : "AM";
       if (!use24) { hh = hh % 12 || 12; }
       c.hm.textContent = (use24 ? String(hh).padStart(2, "0") : hh) + ":" + String(p.mi).padStart(2, "0");
       c.sec.textContent = String(p.s).padStart(2, "0");
-      c.ampm.textContent = (p.h % 12 || 12) + " " + suffix;
+      c.ampm.textContent = (p.h % 12 || 12) + ":" + String(p.mi).padStart(2, "0") + " " + suffix;
 
       var dd = p.dayNum - base.dayNum;
       var rel = dd === 0 ? "Today" : dd > 0 ? "Tomorrow" : "Yesterday";
@@ -488,7 +522,7 @@
   }
 
   function render() {
-    grid.innerHTML = "";
+    Array.prototype.slice.call(grid.querySelectorAll(".card, .empty")).forEach(function (n) { n.remove(); });
     cards = {};
     if (!zones.length) {
       var e = document.createElement("p");
